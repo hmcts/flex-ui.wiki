@@ -32,7 +32,7 @@ Supported| Sheet | Notes
 
 # How to add support for a new sheet
 
-+ Mostly in `et/configs.ts`
++ Mostly in `et/configs.ts` for reading/writing/upserting
 + Requires duplicating code in `et/duplicateCaseField.ts`
 + Requires session support in `session.ts` (maybe look into refactoring this so it doesnt need modifying explicitly?)
 + Add a `createNewTYPE` method in `objects.ts` 
