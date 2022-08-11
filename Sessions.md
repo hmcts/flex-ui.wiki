@@ -2,7 +2,7 @@
 
 Sessions hold modifications made to configs through answering questions. It does not care about the structure of config files, it is only concerned with grouping certain object types together. The main purpose of a session is to allow for repeatability in applying changesets. 
 
-# How do they get applied
+# Applying sessions
 
 Upserting is used whereby:
 
