@@ -11,3 +11,9 @@ This is a collection of tools to help speed up ExUI work, using a CLI to guide t
 + Extend functionality easily with [journey files](https://github.com/hmcts/flex-ui/wiki/Creating-a-new-Journey)
 
 [See usage guide / walkthrough](https://github.com/hmcts/flex-ui/wiki/Usage-guide)
+
+## Requirements
+
++ Node v14+ 
++ Install dependencies with `npm install`
++ Environment variable file `.env` (see `.example.env`)
