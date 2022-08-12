@@ -17,3 +17,5 @@ This is a collection of tools to help speed up ExUI work, using a CLI to guide t
 + Node v14+ 
 + Install dependencies with `npm install`
 + Environment variable file `.env` (see `.example.env`)
+
++ Start with `npm run start`
