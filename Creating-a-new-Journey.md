@@ -102,4 +102,4 @@ It's also relatively easy to break other journeys this way, just define a matchT
 
 ### Use subfolders
 
-Use subfolders to keep journeys organised per team. Employment Tribunal related journeys are using `journeys/et`. This also helps to avoid file naming clashes 
+Use subfolders to keep journeys organised per team. For example, Employment Tribunal related journeys are using `journeys/et`. This also helps to avoid file naming clashes 
