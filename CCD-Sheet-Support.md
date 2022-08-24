@@ -32,6 +32,8 @@ Supported| Sheet | Notes
 
 The tool needs to both be aware of the new sheet and know how to read/write to its location in the relevant repos. There are a number of different places support needs to be added, type checking should catch a lot of these, but some will be less apparent. 
 
+**Note: Steps labelled "ET Only" contain specific instructions for ET but similar functionality will need to be added for team specific environments**
+
 ### Setup types in `types/cdd.ts`
 
 + Create a new type/interface for the sheet (see EventToComplexType as an example)
