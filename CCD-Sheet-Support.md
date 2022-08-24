@@ -37,3 +37,44 @@ Supported| Sheet | Notes
 + Requires session support in `session.ts` (maybe look into refactoring this so it doesnt need modifying explicitly?)
 + Add a `createNewTYPE` method in `objects.ts` 
 + Add a compound key record in `constants.ts`
+
+# How to (actually) add support for a new sheet
+
+The tool needs to both be aware of the new sheet and know how to read/write to its location in the relevant repos. There are a number of different places support needs to be added, type checking should catch a lot of these, but some will be less apparent. 
+
+### `types/cdd.ts`
+
++ Create a new type/interface for the sheet (see EventToComplexType as an example)
+  - Use the spreadsheet to create the property keys
+  - Try to match types correctly, ie, if a field only accepts "Y" or "N", specifiy `'Y' | 'N'` (as seen with `CaseEvent.ShowSummary`)
+
++ Add the type by name onto the CCDTypes interface (the property name should be identical to the spreadsheet name)
+
+### `constants.ts`
+
++ Add to COMPOUND_KEYS for the new sheet
+  - What makes an instance of the new type unique? (ie, this is ID and ListElementCode for Scrubbed because two objects cannot the same values for both ID and ListElementCode)
+
+### `et/duplicateCaseField.ts` (ET Only)
+
+When we duplicate a field, we'll need to know how to duplicate types of this new sheet. This is ET specific logic, but we're working under the assumption that everything has a relationship with `CaseField` eventually (ie, `CaseEventToField` references the `CaseField` directly, and `CaseEvent` references `CaseEventToField` which in turn references a `CaseField`)
+
++ `getObjectsReferencedByCaseFields` returns a type of `ConfigSheets` (an object of ALL CCD sheets). To make the compiler happy, simply returning an empty array is okay, but it's worth putting in the extra effort to work out which objects are needed based on the case field.
+
+### Reading/Writing the JSON file(s) in `et/configs.ts` (ET Only)
+
+This may not be required depending on sheet names. When reading in JSON sheets, `readInCurrentConfig` called `getConfigSheetName` to map a known CCD sheet (defined in CDDTypes earlier) to an actual location on disk. When the name of the JSON file uses the same name as the sheet, lookup should just work, but in the case of `Scrubbed` (where we have "EnglandWales Scrubbed.json" and "Scotland Scrubbed.json"), we need some custom logic to facilitate this lookup. 
+
+"ComplexTypes" was used to create this guide. No extra logic is needed here because the JSON file is called "ComplexTypes.json". 
+
+### Adding the new type to the in memory collection in `et/configs.ts` (ET Only)
+
+The tool needs to know how to add instances of this new type into configs, this includes conflict resolution/merging objects. In most simple cases `addToInMemoryConfig()` is the method to use. `upsertFields` is used to combine two arrays making use of the COMPOUND_KEYS (set up earlier) and taking a method to dictate where in the list to add the item (we use this to group similar objects together - but its purely aesthetic).
+
+Alternatively, a seperate method can be created to handle this (see, `upsertNewCaseEvent()`) if more logic is needed (such as incrementing DisplayOrder of other CaseEvents). 
+
+Whenever the tool needs to add objects into memory, these methods are to be called. It's recommended to use `addToInMemoryConfig()` where possible because this method is already called in the correct places. 
+
+Remember to call `addToSession` as well to ensure that the newly added objects also exist in the current Session. `addToSession` does the same thing except adding to the Session file rather than in memory, these are just an array of objects to add back into memory at a later date (so the ET team doesn't care for ordering or manipulating other objects like explained above).
+
+### 
