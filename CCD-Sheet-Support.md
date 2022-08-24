@@ -11,6 +11,7 @@ Supported| Sheet | Notes
 [✓]|CaseField|N/A
 [✓]|Scrubbed|N/A
 [✓]|EventToComplexTypes|N/A
+[✓]|ComplexTypes|[Pending PR 25](https://github.com/hmcts/flex-ui/pull/25)
 -|-|-
 [✗]|AuthorisationCaseState|No support for create States
 [✗]|AuthorisationCaseType|No support for creating CaseTypes
@@ -18,7 +19,6 @@ Supported| Sheet | Notes
 [✗]|CaseRoles|Unused in ET
 [✗]|CaseType|Not frequently modified in ET
 [✗]|CaseTypeTab|Medium Priority
-[✗]|ComplexTypes|High Priority
 [✗]|Jurisdiction|Not frequently modified in ET
 [✗]|SearchCaseResultFields|Unused in ET
 [✗]|SearchInputFields|Not frequently modified in ET
