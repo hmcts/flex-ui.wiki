@@ -44,7 +44,7 @@ The tool needs to both be aware of the new sheet and know how to read/write to i
   - Referencing these in code helps with type safety even though names of these properties should not change
   - Also helps for fields with special characters in the name (like `PreConditionState(s)`, we can use `answers[CaseEventKeys.PreConditionStates]` instead of `answers['PreConditionState(s)']`)
 
-+ Add the type by name onto the CCDTypes interface (the property name should be identical to the spreadsheet name)
++ Add the type by name onto the `CCDTypes` interface (the property name should be identical to the spreadsheet name)
 
 + Add the type name into `sheetsObj` 
   - This is a bit of a hack to enable exporting `sheets` as an array of keys of sheets with type checking. The compiler will complain if this step is missed
@@ -52,7 +52,7 @@ The tool needs to both be aware of the new sheet and know how to read/write to i
 ### Add a compound key set in `constants.ts`
 
 + Add to COMPOUND_KEYS for the new sheet
-  - What makes an instance of the new type unique? (ie, this is ID and ListElementCode for Scrubbed because two objects cannot the same values for both ID and ListElementCode)
+  - What makes an instance of the new type unique? (ie, this is "ID" and "ListElementCode" for Scrubbed because two objects cannot the same values for both "ID" and "ListElementCode")
 
 ### Logic for duplicating dependant objects from a case field in `et/duplicateCaseField.ts` (ET Only)
 
