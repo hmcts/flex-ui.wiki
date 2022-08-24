@@ -30,15 +30,7 @@ Supported| Sheet | Notes
 [✗]|WorkBasetInputFields|Not frequently modified in ET
 [✗]|WorkBasketResultFields|Not frequently modified in ET
 
-# How to add support for a new sheet
-
-+ Mostly in `et/configs.ts` for reading/writing/upserting
-+ Requires duplicating code in `et/duplicateCaseField.ts`
-+ Requires session support in `session.ts` (maybe look into refactoring this so it doesnt need modifying explicitly?)
-+ Add a `createNewTYPE` method in `objects.ts` 
-+ Add a compound key record in `constants.ts`
-
-# How to (actually) add support for a new sheet
+# Adding support for a new sheet
 
 The tool needs to both be aware of the new sheet and know how to read/write to its location in the relevant repos. There are a number of different places support needs to be added, type checking should catch a lot of these, but some will be less apparent. 
 
@@ -49,6 +41,9 @@ The tool needs to both be aware of the new sheet and know how to read/write to i
   - Try to match types correctly, ie, if a field only accepts "Y" or "N", specifiy `'Y' | 'N'` (as seen with `CaseEvent.ShowSummary`)
 
 + Add the type by name onto the CCDTypes interface (the property name should be identical to the spreadsheet name)
+
++ Add the type name into `sheetsObj` 
+  - This is a bit of a hack to enable exporting `sheets` as an array of keys of sheets with type checking. The compiler will complain if this step is missed
 
 ### `constants.ts`
 
@@ -77,4 +72,16 @@ Whenever the tool needs to add objects into memory, these methods are to be call
 
 Remember to call `addToSession` as well to ensure that the newly added objects also exist in the current Session. `addToSession` does the same thing except adding to the Session file rather than in memory, these are just an array of objects to add back into memory at a later date (so the ET team doesn't care for ordering or manipulating other objects like explained above).
 
-### 
+### Checking it all works
+
++ Create a blank session file (either copy and change an existing one or just run the tool and it'l generate a blank one)
++ Add an array for the new type (ie, "ComplexTypes") and add some object(s) into the array
++ Restore a previous session (and select the one manually edited)
++ Generate spreadsheets
++ Profit
+
+### Add a journey for the new type (optional)
+
+At this point the tool already supports the new type, it will load in objects stored in Session, but for complete support its probably nice to create a journey so that the user doesnt need to manually modify the session file. 
+
+See [Create a new journey](https://github.com/hmcts/flex-ui/wiki/Creating-a-new-Journey) for more details on this. It is advisable to add a method into `ccd.ts` for creating a new object using an `answers` object (check the other methods in this file for an example)
