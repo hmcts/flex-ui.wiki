@@ -38,6 +38,10 @@ The tool needs to both be aware of the new sheet and know how to read/write to i
   - Use the spreadsheet to create the property keys
   - Try to match types correctly, ie, if a field only accepts "Y" or "N", specifiy `'Y' | 'N'` (as seen with `CaseEvent.ShowSummary`)
 
++ Create a new enum for the type's keys (see CaseFieldKeys as an example)
+  - Referencing these in code helps with type safety even though names of these properties should not change
+  - Also helps for fields with special characters in the name (like `PreConditionState(s)`, we can use `answers[CaseEventKeys.PreConditionStates]` instead of `answers['PreConditionState(s)']`)
+
 + Add the type by name onto the CCDTypes interface (the property name should be identical to the spreadsheet name)
 
 + Add the type name into `sheetsObj` 
