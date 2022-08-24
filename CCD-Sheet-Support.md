@@ -82,6 +82,7 @@ Remember to call `addToSession` as well to ensure that the newly added objects a
 + Add an array for the new type (ie, "ComplexTypes") and add some object(s) into the array
 + Restore a previous session (and select the one manually edited)
 + Generate spreadsheets
++ Import into CCD
 + Profit
 
 ### Add a journey for the new type (optional)
