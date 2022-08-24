@@ -32,7 +32,7 @@ Supported| Sheet | Notes
 
 The tool needs to both be aware of the new sheet and know how to read/write to its location in the relevant repos. There are a number of different places support needs to be added, type checking should catch a lot of these, but some will be less apparent. 
 
-### `types/cdd.ts`
+### Setup types in `types/cdd.ts`
 
 + Create a new type/interface for the sheet (see EventToComplexType as an example)
   - Use the spreadsheet to create the property keys
@@ -43,12 +43,12 @@ The tool needs to both be aware of the new sheet and know how to read/write to i
 + Add the type name into `sheetsObj` 
   - This is a bit of a hack to enable exporting `sheets` as an array of keys of sheets with type checking. The compiler will complain if this step is missed
 
-### `constants.ts`
+### Add a compound key set in `constants.ts`
 
 + Add to COMPOUND_KEYS for the new sheet
   - What makes an instance of the new type unique? (ie, this is ID and ListElementCode for Scrubbed because two objects cannot the same values for both ID and ListElementCode)
 
-### `et/duplicateCaseField.ts` (ET Only)
+### Logic for duplicating dependant objects from a case field in `et/duplicateCaseField.ts` (ET Only)
 
 When we duplicate a field, we'll need to know how to duplicate types of this new sheet. This is ET specific logic, but we're working under the assumption that everything has a relationship with `CaseField` eventually (ie, `CaseEventToField` references the `CaseField` directly, and `CaseEvent` references `CaseEventToField` which in turn references a `CaseField`)
 
