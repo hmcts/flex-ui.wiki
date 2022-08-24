@@ -1,4 +1,4 @@
-The main priority has been to refactor the tool so that others can start using/maintaining it. As of now, it only contains the most common features and there is definately room for improvement/extension. This is also largely tied to ET code, but could be de-coupled with proper domain knowledge
+The main priority has been to refactor the tool so that others can start using/maintaining it. As of now, it only contains the most common features and there is definately room for improvement/extension. 
 
 Here's a list of ET config sheets and their support status
 
