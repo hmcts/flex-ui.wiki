@@ -41,6 +41,7 @@ The tool needs to both be aware of the new sheet and know how to read/write to i
   - Try to match types correctly, ie, if a field only accepts "Y" or "N", specifiy `'Y' | 'N'` (as seen with `CaseEvent.ShowSummary`)
 
 + Create a new enum for the type's keys (see CaseFieldKeys as an example)
+  - A useful snippet can be found here for making enums from types [here](https://github.com/hmcts/flex-ui/wiki/Snippets#creating-type-enums)
   - Referencing these in code helps with type safety even though names of these properties should not change
   - Also helps for fields with special characters in the name (like `PreConditionState(s)`, we can use `answers[CaseEventKeys.PreConditionStates]` instead of `answers['PreConditionState(s)']`)
 
