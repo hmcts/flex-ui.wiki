@@ -34,6 +34,8 @@ The tool needs to both be aware of the new sheet and know how to read/write to i
 
 **Note: Steps labelled "ET Only" contain specific instructions for ET but similar functionality will need to be added for team specific environments**
 
+[Example PR (adding ComplexTypes and CaseTypeTab)](https://github.com/hmcts/flex-ui/pull/25)
+
 ### Setup types in `types/cdd.ts`
 
 + Create a new type/interface for the sheet (see EventToComplexType as an example)
