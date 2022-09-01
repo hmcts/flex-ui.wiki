@@ -12,13 +12,13 @@ Supported| Sheet | Notes
 [✓]|Scrubbed|N/A
 [✓]|EventToComplexTypes|N/A
 [✓]|ComplexTypes|[Pending PR 27](https://github.com/hmcts/flex-ui/pull/27)
+[✓]|CaseTypeTab|[Pending PR 27](https://github.com/hmcts/flex-ui/pull/27) - Basic support only
 -|-|-
 [✗]|AuthorisationCaseState|No support for create States
 [✗]|AuthorisationCaseType|No support for creating CaseTypes
 [✗]|AuthorisationComplexType|No support for creating ComplexTypes / This is unused in ET
 [✗]|CaseRoles|Unused in ET
 [✗]|CaseType|Not frequently modified in ET
-[✗]|CaseTypeTab|Medium Priority
 [✗]|Jurisdiction|Not frequently modified in ET
 [✗]|SearchCaseResultFields|Unused in ET
 [✗]|SearchInputFields|Not frequently modified in ET
