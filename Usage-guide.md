@@ -4,7 +4,7 @@ This will be a walkthrough of creating a very basic event using the tool. We won
 
 Guide was authored on 11th August, questions may be in a different order or worded slightly different. But the general gist should remain the same.
 
-The general philosophy this program takes is that everything revolves around CaseField. Virtually every feature is available under the "Create a single field" journey and as a standalone journey. 
+The general philosophy this program takes is that everything revolves around CaseField. Virtually every feature is available under the "Upsert a single field" journey and as a standalone journey. 
 
 This guide will take us through creating a new event "HMCTS helpers" and creating a couple of pages of different field types.
 
