@@ -11,7 +11,7 @@ Supported| Sheet | Notes
 [✓]|CaseField|N/A
 [✓]|Scrubbed|N/A
 [✓]|EventToComplexTypes|N/A
-[✓]|ComplexTypes|[Pending PR 27](https://github.com/hmcts/flex-ui/pull/27)
+[✓]|ComplexTypes|
 [✓]|CaseTypeTab|[Pending PR 27](https://github.com/hmcts/flex-ui/pull/27) - Basic support only
 -|-|-
 [✗]|AuthorisationCaseState|No support for create States
