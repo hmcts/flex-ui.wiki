@@ -9,6 +9,7 @@ This is a collection of tools to help speed up ExUI work, using a CLI to guide t
 + Automatically generate authorisations
 + Build and tear down CCD docker environment in one click
 + Extend functionality easily with [journey files](https://github.com/hmcts/flex-ui/wiki/Creating-a-new-Journey)
++ Create default cases in ExUI
 
 [See usage guide / walkthrough](https://github.com/hmcts/flex-ui/wiki/Usage-guide)
 
