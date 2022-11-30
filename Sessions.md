@@ -19,3 +19,5 @@ This means it's fine to have the same CaseEvent in multiple session files, for e
 As discussed, fields can be updated through upserting, but changing any of the compound keys will result in a new object being added. There are certainly situations where this is undesirable behaviour. Session files have an "added" property where all fields to upsert are stored, an enhancement may be to add the abilty to delete fields as well. To change a key thats part of a field's compoundkey it would simply delete the field first, and then re-add it under the new name.
 
 The `session.ts` file currently references ET configs a lot because it contains logic for applying. This needs to be refactored for other teams to make use of this if the ET style of configs does not meet their needs
+
+Last reviewed: 30/11/2022
