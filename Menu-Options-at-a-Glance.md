@@ -1,5 +1,3 @@
-# Menu Options (as of 30/11/2022)
-
 ### Create default case in CCD
 
 An automated process to create a sample case with optional events in EnglandWales and/or Scotland
