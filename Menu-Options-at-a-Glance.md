@@ -56,7 +56,7 @@ Create a case... | A submenu with the same options as Create default case in CCD
 
 ### Upsert a CCD Type...
 
-Submenu for creating or modifying CCD objects. Check here for the current list of supported types
+Submenu for creating or modifying CCD objects. [Check here](https://github.com/hmcts/flex-ui/wiki/CCD-Sheet-Support) for the current list of supported types
 
 ### Flush memory and read in configs
 
