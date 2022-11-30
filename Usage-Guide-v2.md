@@ -109,9 +109,9 @@ We are creating a new FixedRadioList field that will use values that don't curre
 ? Give a ListElementCode for this item Mac
 ? Whats the DisplayOrder for this item? 2
 ? Add another? Yes
-? Which region(s) should this entry be added to? ET_EnglandWales, ET_Scotland
-? What should be displayed to the user when selecting this option? Linux
-? Give a ListElementCode for this item Linux
+? Which region(s) should this entry be added to? ET_Scotland
+? What should be displayed to the user when selecting this option? Linux (Only appear in Scotland)
+? Give a ListElementCode for this item Linux (Only appear in Scotland)
 ? Whats the DisplayOrder for this item? 3
 ? Add another? No
 ? What HintText should this field have? (optional) Select the OS you're using
@@ -121,6 +121,8 @@ We are creating a new FixedRadioList field that will use values that don't curre
 ? Do we need this field duplicated under another caseTypeID? Don't duplicate
 
 ```
+
+Note in the last option we selected to only create Linux for the Scotland region. EnglandWales cases will only have two options where Scotland will have all three.
 
 ## Create a single field (conditional TextArea)
 
