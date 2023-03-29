@@ -18,6 +18,8 @@ export interface Journey {
   matchText?: (text: string) => boolean
   /** The main function to call to kick off the journey */
   fn?: () => Promise<unknown>
+  /** Name of the journey as used by FlexUI to determine overrides (ie, if an et journey has the same name as a base journey, discard the base journey) *?
+  alias: string
 }
 ```
 
