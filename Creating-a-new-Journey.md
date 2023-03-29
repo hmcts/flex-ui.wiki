@@ -7,15 +7,19 @@ A journey is a flow that usually contains CLI based questions to perform some co
 The type definition for a Journey is as follows:
 
 ```ts
-export type Journey = {
+export interface Journey {
+  /** Flag to disable showing up in the main menu */
+  disabled?: boolean
   /** Alias used for grouping related journeys together */
   group?: string
-  /** The text to display as an option to the user. Use a function to generate context-dependant text*/
+  /** The text to display as an option to the user. Use a function to generate context-dependant text */
   text: string | object | (() => string)
   /** A function used to check if the select journey text matches this journey (optional) */
   matchText?: (text: string) => boolean
   /** The main function to call to kick off the journey */
-  fn?: () => Promise<any>
+  fn?: () => Promise<unknown>
+  /** Name of the journey as used by FlexUI to determine overrides (ie, if an et journey has the same name as a base journey, discard the base journey) */
+  alias: string
 }
 ```
 
