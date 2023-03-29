@@ -7,7 +7,7 @@ FlexUI expects a Team env var to be set. This dictates where it will look for bo
 
 ##### How ET uses this
 
-We use "et" as our Team envvar, journeys are loaded from `journeys/base` and `journeys/et`, with our init code run from `et/init.ts`. 
+We use "et" as our Team envvar, journeys are loaded from `journeys/base` and `journeys/et`, with our init code run from `et/init.ts`. Our init code checks for the presence of certain env vars we need and makes a call to read in JSON contents from our definition repos.
 
 ## Configs
 
